@@ -9,59 +9,76 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="gold-dark"] {
-      --bg: #0b0f14; --bg-card: #141a22; --bg-card-hover: #1a222d; --bg-nav: #0f141c;
-      --border: #243041; --accent: #d4a017; --accent-light: #f0c14b; --accent-dim: #8a6d1a;
-      --text: #e8eef5; --text-muted: #8b9bb4; --green: #22c55e; --red: #ef4444;
-      --blue: #3b82f6; --orange: #f59e0b; --radius: 16px; --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --bg: #090c11; --bg-card: #121820; --bg-card-hover: #1a222d; --bg-nav: #0d1118;
+      --border: #1e2a3a; --accent: #d4a017; --accent-light: #f0c14b; --accent-dim: #8a6d1a;
+      --text: #eef2f7; --text-muted: #8494a7; --green: #22c55e; --red: #ef4444;
+      --blue: #3b82f6; --orange: #f59e0b; --radius: 18px; --shadow: 0 12px 40px rgba(0,0,0,0.45);
     }
     [data-theme="midnight"] {
-      --bg: #0a0a12; --bg-card: #12121f; --bg-card-hover: #1a1a2e; --bg-nav: #0d0d18;
-      --border: #2a2a40; --accent: #a78bfa; --accent-light: #c4b5fd; --accent-dim: #6d28d9;
-      --text: #e2e8f0; --text-muted: #94a3b8; --green: #34d399; --red: #f87171;
+      --bg: #08080f; --bg-card: #12121c; --bg-card-hover: #1a1a2a; --bg-nav: #0c0c14;
+      --border: #252538; --accent: #a78bfa; --accent-light: #c4b5fd; --accent-dim: #6d28d9;
+      --text: #e8eaf0; --text-muted: #8b8fa3; --green: #34d399; --red: #f87171;
       --blue: #60a5fa; --orange: #fbbf24;
     }
     [data-theme="ocean"] {
-      --bg: #0a1219; --bg-card: #0f1c27; --bg-card-hover: #152535; --bg-nav: #0c1620;
-      --border: #1e3a4c; --accent: #22d3ee; --accent-light: #67e8f9; --accent-dim: #0891b2;
-      --text: #e0f2fe; --text-muted: #7dd3fc; --green: #4ade80; --red: #fb7185;
+      --bg: #071018; --bg-card: #0d1a24; --bg-card-hover: #132430; --bg-nav: #0a141c;
+      --border: #1a3344; --accent: #22d3ee; --accent-light: #67e8f9; --accent-dim: #0891b2;
+      --text: #e0f2fe; --text-muted: #6bb8d0; --green: #4ade80; --red: #fb7185;
       --blue: #38bdf8; --orange: #fbbf24;
     }
     [data-theme="light"] {
-      --bg: #f8fafc; --bg-card: #ffffff; --bg-card-hover: #f1f5f9; --bg-nav: #ffffff;
+      --bg: #f4f6f9; --bg-card: #ffffff; --bg-card-hover: #f8fafc; --bg-nav: #ffffff;
       --border: #e2e8f0; --accent: #b45309; --accent-light: #d97706; --accent-dim: #92400e;
       --text: #0f172a; --text-muted: #64748b; --green: #16a34a; --red: #dc2626;
-      --blue: #2563eb; --orange: #d97706; --shadow: 0 8px 32px rgba(0,0,0,0.08);
+      --blue: #2563eb; --orange: #d97706; --shadow: 0 8px 30px rgba(0,0,0,0.08);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
       background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55;
       transition: background 0.3s, color 0.3s;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212,160,23,0.09), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(59,130,246,0.04), transparent);
     }
+    [data-theme="midnight"] body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(167,139,250,0.1), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(109,40,217,0.06), transparent);
+    }
+    [data-theme="ocean"] body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34,211,238,0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(8,145,178,0.05), transparent);
+    }
+    [data-theme="light"] body { background-image: none; }
+
     .top-nav {
       background: var(--bg-nav); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px);
     }
     .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+      max-width: 1100px; margin: 0 auto; padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo { display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .logo-icon {
-      width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-dim));
-      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px;
+      background: linear-gradient(145deg, var(--accent-light), var(--accent), var(--accent-dim));
+      border-radius: 11px; display: flex; align-items: center; justify-content: center;
       font-size: 18px; color: #0b0f14; font-weight: 700;
+      box-shadow: 0 4px 16px rgba(212,160,23,0.3);
     }
     .logo-text h1 {
-      font-size: 1.1rem; font-weight: 700;
+      font-size: 1.12rem; font-weight: 700;
       background: linear-gradient(90deg, var(--accent-light), var(--accent));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .logo-text p { font-size: 0.7rem; color: var(--text-muted); }
+    .logo-text p { font-size: 0.68rem; color: var(--text-muted); }
     .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      padding: 7px 13px; border-radius: 9px; font-size: 0.85rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 500;
       cursor: pointer; transition: all 0.2s; font-family: inherit;
     }
     .nav-btn:hover { color: var(--text); background: var(--bg-card); }
@@ -71,165 +88,246 @@
     [data-theme="midnight"] .nav-btn.active { background: rgba(167,139,250,0.12); }
     [data-theme="ocean"] .nav-btn.active { background: rgba(34,211,238,0.12); }
     [data-theme="light"] .nav-btn.active { background: rgba(180,83,9,0.1); color: var(--accent); }
+
     .container { max-width: 1100px; margin: 0 auto; padding: 18px 14px 70px; }
     .page { display: none; }
-    .page.active { display: block; animation: fadeIn 0.22s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .page.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
     .section-title {
-      font-size: 1rem; font-weight: 600; margin: 22px 0 12px;
+      font-size: 0.98rem; font-weight: 600; margin: 24px 0 12px;
       display: flex; align-items: center; gap: 8px;
     }
     .section-title span { color: var(--accent); }
 
-    /* Quick Summary */
+    /* ===== Quick Summary with visual gauges ===== */
     .quick-summary {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 14px;
     }
-    @media (max-width: 560px) { .quick-summary { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .quick-summary { grid-template-columns: 1fr; } }
+
     .summary-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px; position: relative; overflow: hidden;
     }
-    .summary-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-    .summary-value { font-size: 1.25rem; font-weight: 700; }
+    .summary-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .summary-label {
+      font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 8px; font-weight: 500;
+    }
+    .summary-value { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
     .summary-value.bear { color: var(--red); }
     .summary-value.bull { color: var(--green); }
     .summary-value.side { color: var(--blue); }
     .summary-value.notrade { color: var(--orange); }
-    .summary-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Probability mini bars inside summary */
+    .mini-probs { display: flex; flex-direction: column; gap: 6px; }
+    .mini-prob-row { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; }
+    .mini-prob-label { width: 58px; color: var(--text-muted); }
+    .mini-prob-bar {
+      flex: 1; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden;
+    }
+    .mini-prob-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+    .mini-prob-val { width: 32px; text-align: right; font-weight: 600; font-size: 0.78rem; }
+
+    /* Decision visual */
+    .decision-visual {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .decision-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .decision-text-block .summary-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
 
     /* Countdown */
     .countdown-bar {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center;
-      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 14px 18px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
-    .countdown-label { font-size: 0.85rem; color: var(--text-muted); }
+    .countdown-left { display: flex; align-items: center; gap: 12px; }
+    .countdown-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(145deg, rgba(212,160,23,0.2), rgba(212,160,23,0.05));
+      border: 1px solid rgba(212,160,23,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .countdown-label { font-size: 0.72rem; color: var(--text-muted); }
+    .countdown-name { font-size: 0.88rem; font-weight: 600; }
     .countdown-time {
-      font-size: 1.15rem; font-weight: 700; color: var(--accent-light);
-      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem; font-weight: 700; color: var(--accent-light);
+      font-variant-numeric: tabular-nums; letter-spacing: 0.03em;
     }
-    .countdown-name { font-size: 0.8rem; color: var(--text-muted); }
 
-    /* Price */
+    /* Price Hero - enhanced */
     .price-hero {
-      background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
-      margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 18px;
-      align-items: center; justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 14px; position: relative; overflow: hidden;
+    }
+    .price-hero::after {
+      content: ''; position: absolute; top: -40%; right: -10%; width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(212,160,23,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .price-top {
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start;
+      justify-content: space-between; position: relative; z-index: 1;
     }
     .price-main { flex: 1; min-width: 180px; }
-    .price-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2px; }
-    .price-value { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-light); }
-    .price-change { font-size: 0.95rem; font-weight: 600; margin-top: 3px; }
+    .price-label {
+      font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; background: var(--orange); border-radius: 50%;
+      display: inline-block; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .price-value {
+      font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em;
+      color: var(--accent-light); line-height: 1.1;
+    }
+    .price-change { font-size: 0.95rem; font-weight: 600; margin-top: 5px; }
     .price-change.down { color: var(--red); }
     .price-change.up { color: var(--green); }
-    .price-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); }
-    .price-meta strong { color: var(--text); }
+    .price-stats {
+      display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .price-stat { text-align: center; }
+    .price-stat-val { font-weight: 700; font-size: 0.95rem; }
+    .price-stat-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .action-btn {
       background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 8px 14px; border-radius: 9px; cursor: pointer; font-family: inherit;
-      font-size: 0.8rem; transition: all 0.2s;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit;
+      font-size: 0.8rem; transition: all 0.2s; display: flex; align-items: center; gap: 5px;
     }
     .action-btn:hover { border-color: var(--accent); color: var(--accent-light); }
 
-    /* Cards */
+    /* Alert cards */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 8px;
     }
     .card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; transition: all 0.2s;
+      padding: 16px; transition: all 0.22s; position: relative; overflow: hidden;
     }
     .card:hover {
       background: var(--bg-card-hover); border-color: var(--accent-dim);
-      transform: translateY(-2px); box-shadow: var(--shadow);
+      transform: translateY(-3px); box-shadow: var(--shadow);
     }
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .card-title { font-weight: 600; font-size: 0.88rem; }
+    .card-title { font-weight: 600; font-size: 0.86rem; }
     .card-tag {
-      font-size: 0.62rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase;
+      font-size: 0.6rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase;
     }
     .tag-daily { background: rgba(59,130,246,0.15); color: #60a5fa; }
     .tag-evening { background: rgba(168,85,247,0.15); color: #c084fc; }
     .tag-once { background: rgba(245,158,11,0.15); color: #fbbf24; }
     .tag-weekly { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .card-time { font-size: 1.2rem; font-weight: 700; color: var(--accent-light); margin: 4px 0 3px; }
-    .card-desc { font-size: 0.78rem; color: var(--text-muted); }
+    .card-time { font-size: 1.25rem; font-weight: 700; color: var(--accent-light); margin: 4px 0 3px; }
+    .card-desc { font-size: 0.76rem; color: var(--text-muted); }
 
-    /* Calendar */
+    /* Calendar visual */
+    .cal-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 6px 18px; margin-bottom: 8px;
+    }
     .cal-item {
-      display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+      display: flex; align-items: flex-start; gap: 14px; padding: 14px 0;
       border-bottom: 1px solid var(--border);
     }
     .cal-item:last-child { border-bottom: none; }
-    .cal-date {
-      min-width: 70px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);
+    .cal-dot {
+      width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0;
     }
-    .cal-body { flex: 1; }
+    .cal-dot.high { background: var(--red); box-shadow: 0 0 8px rgba(239,68,68,0.5); }
+    .cal-dot.med { background: var(--orange); box-shadow: 0 0 8px rgba(245,158,11,0.4); }
+    .cal-date { min-width: 72px; font-size: 0.78rem; font-weight: 600; color: var(--accent-light); line-height: 1.3; }
     .cal-name { font-weight: 600; font-size: 0.9rem; }
-    .cal-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .cal-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
     .impact-high { color: var(--red); font-weight: 600; }
     .impact-med { color: var(--orange); font-weight: 600; }
 
     /* Report */
     .report-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; margin-bottom: 20px;
+      overflow: hidden; margin-bottom: 12px;
     }
     .report-header {
-      background: linear-gradient(90deg, rgba(212,160,23,0.12), transparent);
-      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(105deg, rgba(212,160,23,0.14), transparent 60%);
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    [data-theme="midnight"] .report-header { background: linear-gradient(90deg, rgba(167,139,250,0.12), transparent); }
-    [data-theme="ocean"] .report-header { background: linear-gradient(90deg, rgba(34,211,238,0.1), transparent); }
-    .report-header h2 { font-size: 1.05rem; font-weight: 600; }
-    .report-meta { font-size: 0.78rem; color: var(--text-muted); }
+    [data-theme="midnight"] .report-header { background: linear-gradient(105deg, rgba(167,139,250,0.12), transparent 60%); }
+    [data-theme="ocean"] .report-header { background: linear-gradient(105deg, rgba(34,211,238,0.1), transparent 60%); }
+    .report-header h2 { font-size: 1.02rem; font-weight: 600; }
+    .report-meta { font-size: 0.76rem; color: var(--text-muted); }
     .report-body { padding: 18px; }
     .report-section { margin-bottom: 16px; }
     .report-section:last-child { margin-bottom: 0; }
     .report-label {
-      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      font-size: 0.66rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.05em; color: var(--accent); margin-bottom: 5px;
     }
     .report-content { font-size: 0.9rem; }
-    .prob-bars { display: flex; flex-direction: column; gap: 7px; margin-top: 5px; }
-    .prob-row { display: flex; align-items: center; gap: 8px; }
-    .prob-label { width: 70px; font-size: 0.8rem; color: var(--text-muted); }
-    .prob-track { flex: 1; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
-    .prob-fill { height: 100%; border-radius: 4px; }
-    .prob-bull { background: var(--green); width: 18%; }
-    .prob-bear { background: var(--red); width: 42%; }
-    .prob-side { background: var(--blue); width: 40%; }
-    .prob-value { width: 34px; font-size: 0.8rem; font-weight: 600; text-align: right; }
+
+    /* Circular probability chart */
+    .prob-visual {
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .prob-rings {
+      position: relative; width: 110px; height: 110px; flex-shrink: 0;
+    }
+    .prob-rings svg { transform: rotate(-90deg); }
+    .prob-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .prob-center-val { font-size: 1.1rem; font-weight: 700; color: var(--red); }
+    .prob-center-lbl { font-size: 0.65rem; color: var(--text-muted); }
+    .prob-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 140px; }
+    .prob-legend-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .prob-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .prob-legend-bar {
+      flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .prob-legend-fill { height: 100%; border-radius: 3px; }
+    .prob-legend-pct { width: 36px; text-align: right; font-weight: 600; font-size: 0.8rem; }
+
     .decision-box {
-      background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25);
-      border-radius: 11px; padding: 12px 16px; display: flex; align-items: center; gap: 11px;
+      background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.22);
+      border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; gap: 12px;
     }
     .decision-badge {
-      background: var(--red); color: white; font-weight: 700; font-size: 0.82rem;
-      padding: 4px 11px; border-radius: 7px; white-space: nowrap;
+      background: var(--orange); color: #0b0f14; font-weight: 700; font-size: 0.8rem;
+      padding: 5px 12px; border-radius: 8px; white-space: nowrap;
     }
-    .decision-text { font-size: 0.85rem; color: var(--text-muted); }
+    .decision-box-text { font-size: 0.84rem; color: var(--text-muted); }
 
     /* History */
     .table-wrap {
       overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
-      background: var(--bg-card); margin-bottom: 20px; -webkit-overflow-scrolling: touch;
+      background: var(--bg-card); margin-bottom: 16px; -webkit-overflow-scrolling: touch;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 600px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 580px; }
     th {
       text-align: left; padding: 12px 14px; background: var(--bg); color: var(--text-muted);
-      font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;
       border-bottom: 1px solid var(--border); white-space: nowrap;
     }
     td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--bg-card-hover); }
-    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; }
     .badge-buy { background: rgba(34,197,94,0.15); color: var(--green); }
     .badge-sell { background: rgba(239,68,68,0.15); color: var(--red); }
     .badge-hold { background: rgba(59,130,246,0.15); color: var(--blue); }
@@ -237,33 +335,37 @@
     .pnl-pos { color: var(--green); font-weight: 600; }
     .pnl-neg { color: var(--red); font-weight: 600; }
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px; margin-bottom: 16px;
     }
     .stat-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px; text-align: center;
+      padding: 16px 12px; text-align: center; position: relative; overflow: hidden;
     }
-    .stat-value { font-size: 1.45rem; font-weight: 700; color: var(--accent-light); }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent-light); }
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
 
     /* Settings */
     .settings-group {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 16px;
+      padding: 18px; margin-bottom: 14px;
     }
-    .settings-group h3 { font-size: 0.95rem; margin-bottom: 14px; color: var(--accent-light); }
+    .settings-group h3 { font-size: 0.92rem; margin-bottom: 14px; color: var(--accent-light); }
     .theme-options { display: flex; gap: 10px; flex-wrap: wrap; }
     .theme-btn {
-      width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--border);
+      width: 66px; height: 66px; border-radius: 14px; border: 2px solid var(--border);
       cursor: pointer; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 5px; font-size: 0.65rem; color: var(--text-muted);
+      justify-content: center; gap: 5px; font-size: 0.62rem; color: var(--text-muted);
       transition: all 0.2s; background: var(--bg); font-family: inherit;
     }
     .theme-btn:hover, .theme-btn.active {
-      border-color: var(--accent); color: var(--accent-light); transform: scale(1.05);
+      border-color: var(--accent); color: var(--accent-light); transform: scale(1.06);
     }
-    .theme-swatch { width: 24px; height: 24px; border-radius: 7px; }
+    .theme-swatch { width: 26px; height: 26px; border-radius: 8px; }
     .swatch-gold { background: linear-gradient(135deg, #d4a017, #0b0f14); }
     .swatch-midnight { background: linear-gradient(135deg, #a78bfa, #0a0a12); }
     .swatch-ocean { background: linear-gradient(135deg, #22d3ee, #0a1219); }
@@ -274,7 +376,7 @@
     }
     .setting-row:last-child { border-bottom: none; }
     .setting-label { font-size: 0.88rem; }
-    .setting-desc { font-size: 0.76rem; color: var(--text-muted); }
+    .setting-desc { font-size: 0.75rem; color: var(--text-muted); }
     .toggle {
       width: 42px; height: 23px; background: var(--border); border-radius: 12px;
       position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
@@ -287,8 +389,8 @@
     .toggle.on::after { transform: translateX(19px); }
 
     footer {
-      text-align: center; padding: 20px 0 8px; color: var(--text-muted);
-      font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 16px;
+      text-align: center; padding: 22px 0 8px; color: var(--text-muted);
+      font-size: 0.74rem; border-top: 1px solid var(--border); margin-top: 18px;
     }
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
@@ -325,39 +427,82 @@
         <div class="summary-card">
           <div class="summary-label">Bias วันนี้</div>
           <div class="summary-value side">Sideways / Bearish</div>
-          <div class="summary-sub">Bearish 42% • Sideways 40% • Bullish 18%</div>
+          <div class="mini-probs">
+            <div class="mini-prob-row">
+              <span class="mini-prob-label">Bullish</span>
+              <div class="mini-prob-bar"><div class="mini-prob-fill" style="width:18%;background:var(--green)"></div></div>
+              <span class="mini-prob-val">18%</span>
+            </div>
+            <div class="mini-prob-row">
+              <span class="mini-prob-label">Bearish</span>
+              <div class="mini-prob-bar"><div class="mini-prob-fill" style="width:42%;background:var(--red)"></div></div>
+              <span class="mini-prob-val">42%</span>
+            </div>
+            <div class="mini-prob-row">
+              <span class="mini-prob-label">Sideways</span>
+              <div class="mini-prob-bar"><div class="mini-prob-fill" style="width:40%;background:var(--blue)"></div></div>
+              <span class="mini-prob-val">40%</span>
+            </div>
+          </div>
         </div>
         <div class="summary-card">
           <div class="summary-label">คำแนะนำหลัก</div>
-          <div class="summary-value notrade">NO TRADE</div>
-          <div class="summary-sub">รอ Core PCE วันที่ 23 ธ.ค.</div>
+          <div class="decision-visual">
+            <div class="decision-icon">⏸</div>
+            <div class="decision-text-block">
+              <div class="summary-value notrade">NO TRADE</div>
+              <div class="summary-sub">รอ Core PCE วันที่ 23 ธ.ค.</div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Countdown -->
       <div class="countdown-bar">
-        <div>
-          <div class="countdown-label">แจ้งเตือนถัดไป</div>
-          <div class="countdown-name" id="next-alert-name">Daily Market Brief (เช้า)</div>
+        <div class="countdown-left">
+          <div class="countdown-icon">⏱</div>
+          <div>
+            <div class="countdown-label">แจ้งเตือนถัดไป</div>
+            <div class="countdown-name" id="next-alert-name">Daily Market Brief (เช้า)</div>
+          </div>
         </div>
         <div class="countdown-time" id="countdown-display">--:--:--</div>
       </div>
 
       <!-- Price -->
       <div class="price-hero">
-        <div class="price-main">
-          <div class="price-label">XAU/USD • Spot Gold</div>
-          <div class="price-value" id="live-price">$3,657.50</div>
-          <div class="price-change down" id="live-change">▼ -0.88% • ตลาดปิด (สุดสัปดาห์)</div>
+        <div class="price-top">
+          <div class="price-main">
+            <div class="price-label"><span class="live-dot"></span> XAU/USD • Spot Gold</div>
+            <div class="price-value" id="live-price">$3,657.50</div>
+            <div class="price-change down" id="live-change">▼ -0.88% • ตลาดปิด (สุดสัปดาห์)</div>
+          </div>
+          <div class="btn-row">
+            <button class="action-btn" onclick="refreshPrice()">↻ รีเฟรช</button>
+            <button class="action-btn" onclick="copyLink()">🔗 คัดลอกลิงก์</button>
+          </div>
         </div>
-        <div class="price-meta">
-          <div>High <strong>$3,680</strong></div>
-          <div>Low <strong>$3,628</strong></div>
-          <div>อัปเดต <strong id="price-updated">20 ธ.ค. 17:20</strong></div>
-        </div>
-        <div class="btn-row">
-          <button class="action-btn" onclick="refreshPrice()">↻ รีเฟรช</button>
-          <button class="action-btn" onclick="copyLink()">🔗 คัดลอกลิงก์</button>
+        <div class="price-stats">
+          <div class="price-stat">
+            <div class="price-stat-val">$3,680</div>
+            <div class="price-stat-lbl">Day High</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-val">$3,628</div>
+            <div class="price-stat-lbl">Day Low</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-val">$3,610</div>
+            <div class="price-stat-lbl">Support</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-val">$3,710</div>
+            <div class="price-stat-lbl">Resistance</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-val" id="price-updated">20 ธ.ค. 17:20</div>
+            <div class="price-stat-lbl">อัปเดตล่าสุด</div>
+          </div>
         </div>
       </div>
 
@@ -391,33 +536,61 @@
         </div>
       </div>
 
-      <!-- Economic Calendar -->
+      <!-- Calendar -->
       <div class="section-title"><span>②</span> ปฏิทินเศรษฐกิจสัปดาห์นี้</div>
-      <div class="card" style="margin-bottom:20px">
-        <div class="cal-item">
-          <div class="cal-date">23 ธ.ค.<br>20:30 น.</div>
-          <div class="cal-body">
-            <div class="cal-name">Core PCE + GDP</div>
-            <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • ข้อมูลเงินเฟ้อหลักที่ FED ให้ความสำคัญ</div>
+      <div class="cal-card">
+
+        <div class="cal-item" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <div class="cal-dot high"></div>
+            <div class="cal-date">23 ธ.ค.<br>20:30 น.</div>
+            <div>
+              <div class="cal-name">Core PCE + GDP</div>
+              <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • ข้อมูลเงินเฟ้อหลักที่ FED ให้ความสำคัญมากที่สุด</div>
+            </div>
+          </div>
+          <div style="margin-left:24px;padding:12px 14px;background:var(--bg);border-radius:12px;border:1px solid var(--border);font-size:0.82rem;line-height:1.7">
+            <div style="font-weight:600;margin-bottom:6px;color:var(--accent-light)">ผลกระทบต่อทองคำ (XAU/USD)</div>
+            <div>• <strong style="color:var(--text-muted)">ออกตามคาด</strong> → ราคาทองมีแนวโน้ม <strong>Sideways</strong> หรือเคลื่อนไหวจำกัด</div>
+            <div>• <strong style="color:var(--red)">สูงกว่าคาด</strong> (เงินเฟ้อยังแข็ง) → FED มีแนวโน้ม hawkish → ดอลลาร์และ Yield แข็ง → <strong style="color:var(--red)">ทองมีแรงกดดันขาลง</strong></div>
+            <div>• <strong style="color:var(--green)">ต่ำกว่าคาด</strong> (เงินเฟ้อชะลอ) → FED อาจผ่อนคลายลง → ดอลลาร์และ Yield อ่อน → <strong style="color:var(--green)">ทองมีโอกาสฟื้นตัว</strong></div>
+            <div style="margin-top:6px;color:var(--text-muted);font-size:0.78rem">ความเสี่ยง: ความผันผวนสูงทั้งก่อนและหลังประกาศ แนะนำหลีกเลี่ยงการเปิดออเดอร์ใหม่ช่วงข่าว</div>
           </div>
         </div>
-        <div class="cal-item">
-          <div class="cal-date">30 ธ.ค.<br>~02:00 น.</div>
-          <div class="cal-body">
-            <div class="cal-name">FOMC Minutes</div>
-            <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • บันทึกการประชุม FED ครั้งล่าสุด</div>
+
+        <div class="cal-item" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <div class="cal-dot high"></div>
+            <div class="cal-date">30 ธ.ค.<br>~02:00 น.</div>
+            <div>
+              <div class="cal-name">FOMC Minutes</div>
+              <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • บันทึกการประชุม FED ครั้งล่าสุด (8-9 ธ.ค.)</div>
+            </div>
+          </div>
+          <div style="margin-left:24px;padding:12px 14px;background:var(--bg);border-radius:12px;border:1px solid var(--border);font-size:0.82rem;line-height:1.7">
+            <div style="font-weight:600;margin-bottom:6px;color:var(--accent-light)">ผลกระทบต่อทองคำ (XAU/USD)</div>
+            <div>• <strong style="color:var(--text-muted)">ออกตามคาด</strong> (สอดคล้องกับถ้อยแถลงล่าสุด) → ราคาทองมีแนวโน้ม <strong>Sideways</strong></div>
+            <div>• <strong style="color:var(--red)">Hawkish กว่าคาด</strong> (เน้นขึ้นดอกเบี้ยต่อ / กังวลเงินเฟ้อ) → Yield และดอลลาร์แข็ง → <strong style="color:var(--red)">ทองมีแรงกดดันขาลง</strong></div>
+            <div>• <strong style="color:var(--green)">Dovish กว่าคาด</strong> (ส่งสัญญาณชะลอการขึ้นดอกเบี้ย) → Yield และดอลลาร์อ่อน → <strong style="color:var(--green)">ทองมีโอกาสปรับขึ้น</strong></div>
+            <div style="margin-top:6px;color:var(--text-muted);font-size:0.78rem">ความเสี่ยง: ตลาดมักตอบสนองแรงในช่วง 15–30 นาทีหลังประกาศ</div>
           </div>
         </div>
+
         <div class="cal-item">
+          <div class="cal-dot med"></div>
           <div class="cal-date">สัปดาห์หน้า</div>
-          <div class="cal-body">
+          <div>
             <div class="cal-name">ตลาดเบาช่วงคริสต์มาส – ปีใหม่</div>
-            <div class="cal-meta"><span class="impact-med">ผลกระทบกลาง</span> • Volume ต่ำ ความผันผวนอาจสูง</div>
+            <div class="cal-meta"><span class="impact-med">ผลกระทบกลาง</span> • Volume ต่ำ ความผันผวนอาจสูงกว่าปกติแม้ไม่มีข่าวใหญ่</div>
+            <div style="margin-top:8px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted)">
+              ช่วงนี้สภาพคล่องต่ำ ราคาอาจเหวี่ยงแรงได้ง่าย แม้ไม่มีข่าวสำคัญ แนะนำลดขนาดออเดอร์หรือรอดูทิศทางชัดเจนก่อน
+            </div>
           </div>
         </div>
+
       </div>
 
-      <!-- Latest Report -->
+      <!-- Report -->
       <div class="section-title"><span>③</span> รายงานล่าสุด</div>
       <div class="report-card">
         <div class="report-header">
@@ -444,17 +617,52 @@
           </div>
           <div class="report-section">
             <div class="report-label">D. ความน่าจะเป็น</div>
-            <div class="prob-bars">
-              <div class="prob-row"><div class="prob-label">Bullish</div><div class="prob-track"><div class="prob-fill prob-bull"></div></div><div class="prob-value">18%</div></div>
-              <div class="prob-row"><div class="prob-label">Bearish</div><div class="prob-track"><div class="prob-fill prob-bear"></div></div><div class="prob-value">42%</div></div>
-              <div class="prob-row"><div class="prob-label">Sideways</div><div class="prob-track"><div class="prob-fill prob-side"></div></div><div class="prob-value">40%</div></div>
+            <div class="prob-visual">
+              <div class="prob-rings">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="var(--border)" stroke-width="10"/>
+                  <!-- Bearish 42% = 42% of 289 ≈ 121 -->
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="var(--red)" stroke-width="10"
+                    stroke-dasharray="121 289" stroke-linecap="round"/>
+                  <!-- Sideways 40% starts after bearish -->
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="var(--blue)" stroke-width="10"
+                    stroke-dasharray="115 289" stroke-dashoffset="-121" stroke-linecap="round"/>
+                  <!-- Bullish 18% -->
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="var(--green)" stroke-width="10"
+                    stroke-dasharray="52 289" stroke-dashoffset="-236" stroke-linecap="round"/>
+                </svg>
+                <div class="prob-center">
+                  <div class="prob-center-val">42%</div>
+                  <div class="prob-center-lbl">Bearish</div>
+                </div>
+              </div>
+              <div class="prob-legend">
+                <div class="prob-legend-row">
+                  <div class="prob-dot" style="background:var(--red)"></div>
+                  <span style="width:60px">Bearish</span>
+                  <div class="prob-legend-bar"><div class="prob-legend-fill" style="width:42%;background:var(--red)"></div></div>
+                  <span class="prob-legend-pct">42%</span>
+                </div>
+                <div class="prob-legend-row">
+                  <div class="prob-dot" style="background:var(--blue)"></div>
+                  <span style="width:60px">Sideways</span>
+                  <div class="prob-legend-bar"><div class="prob-legend-fill" style="width:40%;background:var(--blue)"></div></div>
+                  <span class="prob-legend-pct">40%</span>
+                </div>
+                <div class="prob-legend-row">
+                  <div class="prob-dot" style="background:var(--green)"></div>
+                  <span style="width:60px">Bullish</span>
+                  <div class="prob-legend-bar"><div class="prob-legend-fill" style="width:18%;background:var(--green)"></div></div>
+                  <span class="prob-legend-pct">18%</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="report-section">
             <div class="report-label">E. คำแนะนำ</div>
             <div class="decision-box">
               <div class="decision-badge">NO TRADE</div>
-              <div class="decision-text">ตลาดปิดสุดสัปดาห์ + รอ Core PCE 23 ธ.ค. ยังไม่มี edge ที่ชัดเจน</div>
+              <div class="decision-box-text">ตลาดปิดสุดสัปดาห์ + รอ Core PCE 23 ธ.ค. ยังไม่มี edge ที่ชัดเจน</div>
             </div>
           </div>
           <div class="report-section">
@@ -475,7 +683,6 @@
         <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">NO TRADE</div></div>
         <div class="stat-card"><div class="stat-value" style="color:var(--green)">+1.8%</div><div class="stat-label">ผลรวม (ตัวอย่าง)</div></div>
       </div>
-
       <div class="section-title"><span>②</span> ประวัติจุดเข้า Order & ผลลัพธ์</div>
       <div class="table-wrap">
         <table>
@@ -494,7 +701,6 @@
           </tbody>
         </table>
       </div>
-
       <div class="section-title"><span>③</span> ประวัติรายงานย่อ</div>
       <div class="table-wrap">
         <table>
@@ -510,9 +716,7 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:-10px;">
-        * ข้อมูลประวัติเป็นตัวอย่างเพื่อแสดงโครงสร้าง
-      </p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:-8px;">* ข้อมูลประวัติเป็นตัวอย่างเพื่อแสดงโครงสร้าง</p>
     </div>
 
     <!-- SETTINGS -->
@@ -535,7 +739,6 @@
           </button>
         </div>
       </div>
-
       <div class="section-title"><span>②</span> การแจ้งเตือน</div>
       <div class="settings-group">
         <div class="setting-row">
@@ -555,11 +758,10 @@
           <div class="toggle on" onclick="this.classList.toggle('on')"></div>
         </div>
       </div>
-
       <div class="section-title"><span>③</span> เกี่ยวกับระบบ</div>
       <div class="settings-group">
         <div class="setting-row">
-          <div><div class="setting-label">เวอร์ชัน Dashboard</div><div class="setting-desc">1.2.0 • อัปเดต 20 ธ.ค. 2026</div></div>
+          <div><div class="setting-label">เวอร์ชัน Dashboard</div><div class="setting-desc">1.3.0 • กราฟิกอัปเดต 20 ธ.ค. 2026</div></div>
         </div>
         <div class="setting-row">
           <div><div class="setting-label">Automation ที่ทำงาน</div><div class="setting-desc">5 รายการ</div></div>
@@ -587,7 +789,6 @@
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function setTheme(theme) {
       document.body.setAttribute('data-theme', theme);
       localStorage.setItem('tg-theme', theme);
@@ -599,7 +800,7 @@
     if (saved) setTheme(saved);
 
     function refreshPrice() {
-      const btn = event.target;
+      const btn = event.target.closest('.action-btn');
       btn.textContent = 'กำลังโหลด...';
       setTimeout(() => {
         document.getElementById('live-price').textContent = '$3,657.50';
@@ -611,43 +812,29 @@
         btn.textContent = '↻ รีเฟรช';
       }, 700);
     }
-
     function copyLink() {
-      const url = window.location.href;
-      navigator.clipboard.writeText(url).then(() => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
         const t = document.getElementById('toast');
         t.classList.add('show');
         setTimeout(() => t.classList.remove('show'), 2000);
       });
     }
-
-    // Countdown to next alert
     function updateCountdown() {
       const now = new Date();
-      // Next morning 08:00 ICT (UTC+7)
       let next = new Date(now);
       next.setHours(8, 0, 0, 0);
-      // If past 08:00 today, go to next weekday 08:00
-      if (now >= next) {
-        next.setDate(next.getDate() + 1);
-      }
-      // Skip Saturday (6) and Sunday (0)
-      while (next.getDay() === 0 || next.getDay() === 6) {
-        next.setDate(next.getDate() + 1);
-      }
-      // Also check evening 21:00 if closer
+      if (now >= next) next.setDate(next.getDate() + 1);
+      while (next.getDay() === 0 || next.getDay() === 6) next.setDate(next.getDate() + 1);
+
       let evening = new Date(now);
       evening.setHours(21, 0, 0, 0);
-      if (now < evening && evening.getDay() !== 0 && evening.getDay() !== 6) {
-        if (evening < next) {
-          next = evening;
-          document.getElementById('next-alert-name').textContent = 'Evening Summary (เย็น)';
-        } else {
-          document.getElementById('next-alert-name').textContent = 'Daily Market Brief (เช้า)';
-        }
-      } else {
-        document.getElementById('next-alert-name').textContent = 'Daily Market Brief (เช้า)';
+      let useEvening = false;
+      if (now < evening && evening.getDay() !== 0 && evening.getDay() !== 6 && evening < next) {
+        next = evening;
+        useEvening = true;
       }
+      document.getElementById('next-alert-name').textContent = useEvening
+        ? 'Evening Summary (เย็น)' : 'Daily Market Brief (เช้า)';
 
       const diff = next - now;
       if (diff <= 0) {

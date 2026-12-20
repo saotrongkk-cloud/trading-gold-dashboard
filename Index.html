@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Gold | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="gold-dark"] {
+      --bg: #0b0f14; --bg-card: #141a22; --bg-card-hover: #1a222d; --bg-nav: #0f141c;
+      --border: #243041; --accent: #d4a017; --accent-light: #f0c14b; --accent-dim: #8a6d1a;
+      --text: #e8eef5; --text-muted: #8b9bb4; --green: #22c55e; --red: #ef4444;
+      --blue: #3b82f6; --orange: #f59e0b; --radius: 16px; --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    [data-theme="midnight"] {
+      --bg: #0a0a12; --bg-card: #12121f; --bg-card-hover: #1a1a2e; --bg-nav: #0d0d18;
+      --border: #2a2a40; --accent: #a78bfa; --accent-light: #c4b5fd; --accent-dim: #6d28d9;
+      --text: #e2e8f0; --text-muted: #94a3b8; --green: #34d399; --red: #f87171;
+      --blue: #60a5fa; --orange: #fbbf24;
+    }
+    [data-theme="ocean"] {
+      --bg: #0a1219; --bg-card: #0f1c27; --bg-card-hover: #152535; --bg-nav: #0c1620;
+      --border: #1e3a4c; --accent: #22d3ee; --accent-light: #67e8f9; --accent-dim: #0891b2;
+      --text: #e0f2fe; --text-muted: #7dd3fc; --green: #4ade80; --red: #fb7185;
+      --blue: #38bdf8; --orange: #fbbf24;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --bg-card: #ffffff; --bg-card-hover: #f1f5f9; --bg-nav: #ffffff;
+      --border: #e2e8f0; --accent: #b45309; --accent-light: #d97706; --accent-dim: #92400e;
+      --text: #0f172a; --text-muted: #64748b; --green: #16a34a; --red: #dc2626;
+      --blue: #2563eb; --orange: #d97706; --shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .top-nav {
+      background: var(--bg-nav); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .logo-icon {
+      width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #0b0f14; font-weight: 700;
+    }
+    .logo-text h1 {
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo-text p { font-size: 0.75rem; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--bg-card); }
+    .nav-btn.active {
+      background: rgba(212,160,23,0.12); border-color: var(--accent-dim); color: var(--accent-light);
+    }
+    [data-theme="midnight"] .nav-btn.active { background: rgba(167,139,250,0.12); }
+    [data-theme="ocean"] .nav-btn.active { background: rgba(34,211,238,0.12); }
+    [data-theme="light"] .nav-btn.active { background: rgba(180,83,9,0.1); color: var(--accent); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .section-title {
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title span { color: var(--accent); }
+    .price-hero {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+      margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 24px;
+      align-items: center; justify-content: space-between;
+    }
+    .price-main { flex: 1; min-width: 200px; }
+    .price-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+    .price-value { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-light); }
+    .price-change { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+    .price-change.down { color: var(--red); }
+    .price-change.up { color: var(--green); }
+    .price-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); }
+    .price-meta strong { color: var(--text); }
+    .refresh-btn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-family: inherit;
+      font-size: 0.85rem; transition: all 0.2s;
+    }
+    .refresh-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; transition: all 0.2s;
+    }
+    .card:hover {
+      background: var(--bg-card-hover); border-color: var(--accent-dim);
+      transform: translateY(-2px); box-shadow: var(--shadow);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .card-title { font-weight: 600; font-size: 0.9rem; }
+    .card-tag {
+      font-size: 0.65rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; text-transform: uppercase;
+    }
+    .tag-daily { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .tag-evening { background: rgba(168,85,247,0.15); color: #c084fc; }
+    .tag-once { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .tag-weekly { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .card-time { font-size: 1.3rem; font-weight: 700; color: var(--accent-light); margin: 6px 0 4px; }
+    .card-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .report-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    .report-header {
+      background: linear-gradient(90deg, rgba(212,160,23,0.12), transparent);
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    [data-theme="midnight"] .report-header { background: linear-gradient(90deg, rgba(167,139,250,0.12), transparent); }
+    [data-theme="ocean"] .report-header { background: linear-gradient(90deg, rgba(34,211,238,0.1), transparent); }
+    .report-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .report-meta { font-size: 0.8rem; color: var(--text-muted); }
+    .report-body { padding: 22px; }
+    .report-section { margin-bottom: 20px; }
+    .report-section:last-child { margin-bottom: 0; }
+    .report-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px;
+    }
+    .report-content { font-size: 0.92rem; }
+    .prob-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .prob-row { display: flex; align-items: center; gap: 10px; }
+    .prob-label { width: 75px; font-size: 0.82rem; color: var(--text-muted); }
+    .prob-track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 4px; }
+    .prob-bull { background: var(--green); width: 18%; }
+    .prob-bear { background: var(--red); width: 42%; }
+    .prob-side { background: var(--blue); width: 40%; }
+    .prob-value { width: 36px; font-size: 0.82rem; font-weight: 600; text-align: right; }
+    .decision-box {
+      background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+    }
+    .decision-badge {
+      background: var(--red); color: white; font-weight: 700; font-size: 0.85rem;
+      padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .decision-text { font-size: 0.88rem; color: var(--text-muted); }
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg-card); margin-bottom: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      text-align: left; padding: 14px 16px; background: var(--bg); color: var(--text-muted);
+      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-card-hover); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .badge-buy { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-sell { background: rgba(239,68,68,0.15); color: var(--red); }
+    .badge-hold { background: rgba(59,130,246,0.15); color: var(--blue); }
+    .badge-no { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+    .pnl-pos { color: var(--green); font-weight: 600; }
+    .pnl-neg { color: var(--red); font-weight: 600; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; text-align: center;
+    }
+    .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--accent-light); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+    .settings-group {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .settings-group h3 { font-size: 1rem; margin-bottom: 16px; color: var(--accent-light); }
+    .theme-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .theme-btn {
+      width: 70px; height: 70px; border-radius: 14px; border: 2px solid var(--border);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 6px; font-size: 0.7rem; color: var(--text-muted);
+      transition: all 0.2s; background: var(--bg); font-family: inherit;
+    }
+    .theme-btn:hover, .theme-btn.active {
+      border-color: var(--accent); color: var(--accent-light); transform: scale(1.05);
+    }
+    .theme-swatch { width: 28px; height: 28px; border-radius: 8px; }
+    .swatch-gold { background: linear-gradient(135deg, #d4a017, #0b0f14); }
+    .swatch-midnight { background: linear-gradient(135deg, #a78bfa, #0a0a12); }
+    .swatch-ocean { background: linear-gradient(135deg, #22d3ee, #0a1219); }
+    .swatch-light { background: linear-gradient(135deg, #d97706, #f8fafc); }
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { font-size: 0.9rem; }
+    .setting-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .toggle {
+      width: 44px; height: 24px; background: var(--border); border-radius: 12px;
+      position: relative; cursor: pointer; transition: background 0.2s;
+    }
+    .toggle.on { background: var(--accent); }
+    .toggle::after {
+      content: ''; position: absolute; width: 18px; height: 18px; background: white;
+      border-radius: 50%; top: 3px; left: 3px; transition: transform 0.2s;
+    }
+    .toggle.on::after { transform: translateX(20px); }
+    footer {
+      text-align: center; padding: 24px 0 10px; color: var(--text-muted);
+      font-size: 0.78rem; border-top: 1px solid var(--border); margin-top: 20px;
+    }
+    @media (max-width: 640px) {
+      .price-value { font-size: 1.9rem; }
+      .nav-links { width: 100%; justify-content: center; }
+      .card-time { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body data-theme="gold-dark">
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="logo" onclick="showPage('dashboard')">
+        <div class="logo-icon">◈</div>
+        <div class="logo-text">
+          <h1>Trading Gold</h1>
+          <p>ระบบวิเคราะห์ทองคำ</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-page="history" onclick="showPage('history')">ประวัติ</button>
+        <button class="nav-btn" data-page="settings" onclick="showPage('settings')">ตั้งค่า</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="price-hero">
+        <div class="price-main">
+          <div class="price-label">XAU/USD • Spot Gold</div>
+          <div class="price-value" id="live-price">$3,657.50</div>
+          <div class="price-change down" id="live-change">▼ -0.88% • ตลาดปิด (สุดสัปดาห์)</div>
+        </div>
+        <div class="price-meta">
+          <div>High <strong>$3,680</strong></div>
+          <div>Low <strong>$3,628</strong></div>
+          <div>อัปเดต <strong id="price-updated">20 ธ.ค. 17:20</strong></div>
+        </div>
+        <button class="refresh-btn" onclick="refreshPrice()">↻ รีเฟรช</button>
+      </div>
+
+      <div class="section-title"><span>①</span> ตารางแจ้งเตือน</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Daily Market Brief</div><span class="card-tag tag-daily">รายวัน</span></div>
+          <div class="card-time">08:00 น.</div>
+          <div class="card-desc">จันทร์–ศุกร์ • วิเคราะห์เช้า + ข่าวทั้งหมด</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Evening Summary</div><span class="card-tag tag-evening">รายวัน</span></div>
+          <div class="card-time">21:00 น.</div>
+          <div class="card-desc">จันทร์–ศุกร์ • สรุปหลังปิดตลาดสหรัฐ</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Core PCE Alert</div><span class="card-tag tag-once">ครั้งเดียว</span></div>
+          <div class="card-time">23 ธ.ค.</div>
+          <div class="card-desc">08:00 น. • เตือนก่อนข่าวเงินเฟ้อ</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">FOMC Minutes</div><span class="card-tag tag-once">ครั้งเดียว</span></div>
+          <div class="card-time">30 ธ.ค.</div>
+          <div class="card-desc">08:00 น. • เตือนก่อนบันทึก FED</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Weekly News Scanner</div><span class="card-tag tag-weekly">รายสัปดาห์</span></div>
+          <div class="card-time">อาทิตย์ 18:00</div>
+          <div class="card-desc">สแกนข่าวทั้งหมดที่มีผลต่อทอง</div>
+        </div>
+      </div>
+
+      <div class="section-title"><span>②</span> รายงานล่าสุด</div>
+      <div class="report-card">
+        <div class="report-header">
+          <h2>Daily Gold Market Brief</h2>
+          <div class="report-meta">20 ธ.ค. 2026 • 17:20 น. (ICT)</div>
+        </div>
+        <div class="report-body">
+          <div class="report-section">
+            <div class="report-label">A. ราคาปัจจุบัน</div>
+            <div class="report-content">XAU/USD ≈ <strong>$3,657 – $3,658</strong> (ตลาดปิดช่วงสุดสัปดาห์)</div>
+          </div>
+          <div class="report-section">
+            <div class="report-label">B. ข่าวและปัจจัยสำคัญ</div>
+            <div class="report-content">
+              • FED ขึ้นดอกเบี้ย 4.00–4.25% + สัญญาณ hawkish<br>
+              • DXY ~106.44 • 10Y Yield ~4.98%<br>
+              • GLD holdings ลดลง • RBA ขายทอง<br>
+              • นักวิเคราะห์ส่วนใหญ่คาด Sideways / ลง
+            </div>
+          </div>
+          <div class="report-section">
+            <div class="report-label">C. Technical</div>
+            <div class="report-content">แนวโน้มหลักยังขาลง • Support 3,610–3,635 / 3,570 • Resistance 3,685–3,710 / 3,745</div>
+          </div>
+          <div class="report-section">
+            <div class="report-label">D. ความน่าจะเป็น</div>
+            <div class="prob-bars">
+              <div class="prob-row"><div class="prob-label">Bullish</div><div class="prob-track"><div class="prob-fill prob-bull"></div></div><div class="prob-value">18%</div></div>
+              <div class="prob-row"><div class="prob-label">Bearish</div><div class="prob-track"><div class="prob-fill prob-bear"></div></div><div class="prob-value">42%</div></div>
+              <div class="prob-row"><div class="prob-label">Sideways</div><div class="prob-track"><div class="prob-fill prob-side"></div></div><div class="prob-value">40%</div></div>
+            </div>
+          </div>
+          <div class="report-section">
+            <div class="report-label">E. คำแนะนำ</div>
+            <div class="decision-box">
+              <div class="decision-badge">NO TRADE</div>
+              <div class="decision-text">ตลาดปิดสุดสัปดาห์ + รอ Core PCE 23 ธ.ค. ยังไม่มี edge ที่ชัดเจน</div>
+            </div>
+          </div>
+          <div class="report-section">
+            <div class="report-label">F. ข่าวสำคัญที่กำลังจะมา</div>
+            <div class="report-content">23 ธ.ค. 20:30 น. → <strong>Core PCE + GDP</strong> (ผลกระทบสูง)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="page-history" class="page">
+      <div class="section-title"><span>①</span> สรุปผลการวิเคราะห์</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">รายงานทั้งหมด</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:var(--green)">3</div><div class="stat-label">สัญญาณ BUY</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:var(--red)">4</div><div class="stat-label">สัญญาณ SELL</div></div>
+        <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">NO TRADE</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:var(--green)">+1.8%</div><div class="stat-label">ผลรวม (ตัวอย่าง)</div></div>
+      </div>
+
+      <div class="section-title"><span>②</span> ประวัติจุดเข้า Order & ผลลัพธ์</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>วันที่</th><th>สัญญาณ</th><th>จุดเข้า</th><th>SL / TP</th><th>ผลลัพธ์</th><th>หมายเหตุ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>18 ธ.ค. 2026</td><td><span class="badge badge-no">NO TRADE</span></td><td>—</td><td>—</td><td>—</td><td>รอ PCE + ตลาดปิด</td></tr>
+            <tr><td>17 ธ.ค. 2026</td><td><span class="badge badge-sell">SELL</span></td><td>3,720</td><td>3,755 / 3,650</td><td class="pnl-pos">+1.4%</td><td>TP1 ถึงแล้ว</td></tr>
+            <tr><td>16 ธ.ค. 2026</td><td><span class="badge badge-no">NO TRADE</span></td><td>—</td><td>—</td><td>—</td><td>Range ไม่ชัด</td></tr>
+            <tr><td>15 ธ.ค. 2026</td><td><span class="badge badge-buy">BUY</span></td><td>3,655</td><td>3,620 / 3,720</td><td class="pnl-pos">+1.2%</td><td>Bounce จาก support</td></tr>
+            <tr><td>12 ธ.ค. 2026</td><td><span class="badge badge-sell">SELL</span></td><td>3,780</td><td>3,820 / 3,700</td><td class="pnl-neg">-0.9%</td><td>โดน SL</td></tr>
+            <tr><td>11 ธ.ค. 2026</td><td><span class="badge badge-hold">HOLD</span></td><td>3,710</td><td>—</td><td class="pnl-pos">+0.6%</td><td>ถือต่อจากก่อนหน้า</td></tr>
+            <tr><td>10 ธ.ค. 2026</td><td><span class="badge badge-no">NO TRADE</span></td><td>—</td><td>—</td><td>—</td><td>หลัง FOMC รอทิศทาง</td></tr>
+            <tr><td>09 ธ.ค. 2026</td><td><span class="badge badge-sell">SELL</span></td><td>3,850</td><td>3,900 / 3,750</td><td class="pnl-pos">+2.1%</td><td>หลัง FED ขึ้นดอกเบี้ย</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title"><span>③</span> ประวัติรายงานย่อ</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>วันที่ / เวลา</th><th>ประเภท</th><th>Bias</th><th>คำแนะนำ</th><th>ราคาอ้างอิง</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>20 ธ.ค. 17:20</td><td>Manual Run</td><td>Bearish / Sideways</td><td><span class="badge badge-no">NO TRADE</span></td><td>$3,657</td></tr>
+            <tr><td>19 ธ.ค. 21:00</td><td>Evening</td><td>Sideways</td><td><span class="badge badge-no">NO TRADE</span></td><td>$3,658</td></tr>
+            <tr><td>18 ธ.ค. 08:00</td><td>Morning</td><td>Bearish</td><td><span class="badge badge-sell">SELL</span></td><td>$3,695</td></tr>
+            <tr><td>17 ธ.ค. 08:00</td><td>Morning</td><td>Bullish short-term</td><td><span class="badge badge-buy">BUY</span></td><td>$3,660</td></tr>
+            <tr><td>16 ธ.ค. 08:00</td><td>Morning</td><td>Sideways</td><td><span class="badge badge-no">NO TRADE</span></td><td>$3,702</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:-12px;">
+        * ข้อมูลประวัติเป็นตัวอย่างเพื่อแสดงโครงสร้าง ระบบจริงจะสะสมจากรายงานที่ส่งอัตโนมัติในอนาคต
+      </p>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" class="page">
+      <div class="section-title"><span>①</span> ธีมสี</div>
+      <div class="settings-group">
+        <h3>เลือกธีม</h3>
+        <div class="theme-options">
+          <button class="theme-btn active" data-theme="gold-dark" onclick="setTheme('gold-dark')">
+            <div class="theme-swatch swatch-gold"></div>Gold Dark
+          </button>
+          <button class="theme-btn" data-theme="midnight" onclick="setTheme('midnight')">
+            <div class="theme-swatch swatch-midnight"></div>Midnight
+          </button>
+          <button class="theme-btn" data-theme="ocean" onclick="setTheme('ocean')">
+            <div class="theme-swatch swatch-ocean"></div>Ocean
+          </button>
+          <button class="theme-btn" data-theme="light" onclick="setTheme('light')">
+            <div class="theme-swatch swatch-light"></div>Light
+          </button>
+        </div>
+      </div>
+
+      <div class="section-title"><span>②</span> การแจ้งเตือน</div>
+      <div class="settings-group">
+        <div class="setting-row">
+          <div><div class="setting-label">รายงานเช้า 08:00 น.</div><div class="setting-desc">Daily Gold Market Brief</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">สรุปเย็น 21:00 น.</div><div class="setting-desc">Evening Gold Summary</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">Weekly News Scanner</div><div class="setting-desc">ทุกวันอาทิตย์ 18:00 น.</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">แจ้งเตือนก่อนข่าวสำคัญ</div><div class="setting-desc">Core PCE, FOMC Minutes ฯลฯ</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <div class="section-title"><span>③</span> เกี่ยวกับระบบ</div>
+      <div class="settings-group">
+        <div class="setting-row">
+          <div><div class="setting-label">เวอร์ชัน Dashboard</div><div class="setting-desc">1.1.0 • อัปเดต 20 ธ.ค. 2026</div></div>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">Automation ที่ทำงาน</div><div class="setting-desc">5 รายการ (2 รายวัน + 2 ครั้งเดียว + 1 รายสัปดาห์)</div></div>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">ช่องทางแจ้งเตือน</div><div class="setting-desc">แอป Grok + อีเมล (Telegram ยังไม่รองรับโดยตรง)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Trading Gold System • สร้างด้วย Grok<br>
+      รายงานส่งอัตโนมัติตามตาราง • ข้อมูลประวัติเป็นตัวอย่างโครงสร้าง
+    </footer>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('tg-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.theme === theme);
+      });
+    }
+    const saved = localStorage.getItem('tg-theme');
+    if (saved) setTheme(saved);
+    function refreshPrice() {
+      const btn = document.querySelector('.refresh-btn');
+      btn.textContent = 'กำลังโหลด...';
+      setTimeout(() => {
+        document.getElementById('live-price').textContent = '$3,657.50';
+        document.getElementById('live-change').textContent = '▼ -0.88% • ตลาดปิด (สุดสัปดาห์)';
+        document.getElementById('live-change').className = 'price-change down';
+        document.getElementById('price-updated').textContent = new Date().toLocaleString('th-TH', {
+          day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+        btn.textContent = '↻ รีเฟรช';
+      }, 800);
+    }
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Trading Gold | Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6;
+      background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55;
       transition: background 0.3s, color 0.3s;
     }
     .top-nav {
@@ -43,25 +43,25 @@
       position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
     }
     .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-icon {
-      width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-dim));
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; color: #0b0f14; font-weight: 700;
+      width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #0b0f14; font-weight: 700;
     }
     .logo-text h1 {
-      font-size: 1.2rem; font-weight: 700;
+      font-size: 1.1rem; font-weight: 700;
       background: linear-gradient(90deg, var(--accent-light), var(--accent));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .logo-text p { font-size: 0.75rem; color: var(--text-muted); }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .logo-text p { font-size: 0.7rem; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      padding: 7px 13px; border-radius: 9px; font-size: 0.85rem; font-weight: 500;
       cursor: pointer; transition: all 0.2s; font-family: inherit;
     }
     .nav-btn:hover { color: var(--text); background: var(--bg-card); }
@@ -71,111 +71,165 @@
     [data-theme="midnight"] .nav-btn.active { background: rgba(167,139,250,0.12); }
     [data-theme="ocean"] .nav-btn.active { background: rgba(34,211,238,0.12); }
     [data-theme="light"] .nav-btn.active { background: rgba(180,83,9,0.1); color: var(--accent); }
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 18px 14px 70px; }
     .page { display: none; }
-    .page.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .page.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
     .section-title {
-      font-size: 1.05rem; font-weight: 600; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 10px;
+      font-size: 1rem; font-weight: 600; margin: 22px 0 12px;
+      display: flex; align-items: center; gap: 8px;
     }
     .section-title span { color: var(--accent); }
+
+    /* Quick Summary */
+    .quick-summary {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 560px) { .quick-summary { grid-template-columns: 1fr; } }
+    .summary-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .summary-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .summary-value { font-size: 1.25rem; font-weight: 700; }
+    .summary-value.bear { color: var(--red); }
+    .summary-value.bull { color: var(--green); }
+    .summary-value.side { color: var(--blue); }
+    .summary-value.notrade { color: var(--orange); }
+    .summary-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Countdown */
+    .countdown-bar {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .countdown-label { font-size: 0.85rem; color: var(--text-muted); }
+    .countdown-time {
+      font-size: 1.15rem; font-weight: 700; color: var(--accent-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-name { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Price */
     .price-hero {
       background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
-      margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 24px;
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+      margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 18px;
       align-items: center; justify-content: space-between;
     }
-    .price-main { flex: 1; min-width: 200px; }
-    .price-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
-    .price-value { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-light); }
-    .price-change { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+    .price-main { flex: 1; min-width: 180px; }
+    .price-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2px; }
+    .price-value { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-light); }
+    .price-change { font-size: 0.95rem; font-weight: 600; margin-top: 3px; }
     .price-change.down { color: var(--red); }
     .price-change.up { color: var(--green); }
-    .price-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); }
+    .price-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); }
     .price-meta strong { color: var(--text); }
-    .refresh-btn {
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .action-btn {
       background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-family: inherit;
-      font-size: 0.85rem; transition: all 0.2s;
+      padding: 8px 14px; border-radius: 9px; cursor: pointer; font-family: inherit;
+      font-size: 0.8rem; transition: all 0.2s;
     }
-    .refresh-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    /* Cards */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px; margin-bottom: 28px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-bottom: 20px;
     }
     .card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; transition: all 0.2s;
+      padding: 16px; transition: all 0.2s;
     }
     .card:hover {
       background: var(--bg-card-hover); border-color: var(--accent-dim);
       transform: translateY(-2px); box-shadow: var(--shadow);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .card-title { font-weight: 600; font-size: 0.9rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .card-title { font-weight: 600; font-size: 0.88rem; }
     .card-tag {
-      font-size: 0.65rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; text-transform: uppercase;
+      font-size: 0.62rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase;
     }
     .tag-daily { background: rgba(59,130,246,0.15); color: #60a5fa; }
     .tag-evening { background: rgba(168,85,247,0.15); color: #c084fc; }
     .tag-once { background: rgba(245,158,11,0.15); color: #fbbf24; }
     .tag-weekly { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .card-time { font-size: 1.3rem; font-weight: 700; color: var(--accent-light); margin: 6px 0 4px; }
-    .card-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .card-time { font-size: 1.2rem; font-weight: 700; color: var(--accent-light); margin: 4px 0 3px; }
+    .card-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Calendar */
+    .cal-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-date {
+      min-width: 70px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);
+    }
+    .cal-body { flex: 1; }
+    .cal-name { font-weight: 600; font-size: 0.9rem; }
+    .cal-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .impact-high { color: var(--red); font-weight: 600; }
+    .impact-med { color: var(--orange); font-weight: 600; }
+
+    /* Report */
     .report-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; margin-bottom: 28px;
+      overflow: hidden; margin-bottom: 20px;
     }
     .report-header {
       background: linear-gradient(90deg, rgba(212,160,23,0.12), transparent);
-      padding: 18px 22px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
     [data-theme="midnight"] .report-header { background: linear-gradient(90deg, rgba(167,139,250,0.12), transparent); }
     [data-theme="ocean"] .report-header { background: linear-gradient(90deg, rgba(34,211,238,0.1), transparent); }
-    .report-header h2 { font-size: 1.1rem; font-weight: 600; }
-    .report-meta { font-size: 0.8rem; color: var(--text-muted); }
-    .report-body { padding: 22px; }
-    .report-section { margin-bottom: 20px; }
+    .report-header h2 { font-size: 1.05rem; font-weight: 600; }
+    .report-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .report-body { padding: 18px; }
+    .report-section { margin-bottom: 16px; }
     .report-section:last-child { margin-bottom: 0; }
     .report-label {
-      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px;
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--accent); margin-bottom: 5px;
     }
-    .report-content { font-size: 0.92rem; }
-    .prob-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .prob-row { display: flex; align-items: center; gap: 10px; }
-    .prob-label { width: 75px; font-size: 0.82rem; color: var(--text-muted); }
-    .prob-track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .report-content { font-size: 0.9rem; }
+    .prob-bars { display: flex; flex-direction: column; gap: 7px; margin-top: 5px; }
+    .prob-row { display: flex; align-items: center; gap: 8px; }
+    .prob-label { width: 70px; font-size: 0.8rem; color: var(--text-muted); }
+    .prob-track { flex: 1; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
     .prob-fill { height: 100%; border-radius: 4px; }
     .prob-bull { background: var(--green); width: 18%; }
     .prob-bear { background: var(--red); width: 42%; }
     .prob-side { background: var(--blue); width: 40%; }
-    .prob-value { width: 36px; font-size: 0.82rem; font-weight: 600; text-align: right; }
+    .prob-value { width: 34px; font-size: 0.8rem; font-weight: 600; text-align: right; }
     .decision-box {
       background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25);
-      border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+      border-radius: 11px; padding: 12px 16px; display: flex; align-items: center; gap: 11px;
     }
     .decision-badge {
-      background: var(--red); color: white; font-weight: 700; font-size: 0.85rem;
-      padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+      background: var(--red); color: white; font-weight: 700; font-size: 0.82rem;
+      padding: 4px 11px; border-radius: 7px; white-space: nowrap;
     }
-    .decision-text { font-size: 0.88rem; color: var(--text-muted); }
+    .decision-text { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* History */
     .table-wrap {
       overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
-      background: var(--bg-card); margin-bottom: 28px;
+      background: var(--bg-card); margin-bottom: 20px; -webkit-overflow-scrolling: touch;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 600px; }
     th {
-      text-align: left; padding: 14px 16px; background: var(--bg); color: var(--text-muted);
-      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border);
+      text-align: left; padding: 12px 14px; background: var(--bg); color: var(--text-muted);
+      font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--bg-card-hover); }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
     .badge-buy { background: rgba(34,197,94,0.15); color: var(--green); }
     .badge-sell { background: rgba(239,68,68,0.15); color: var(--red); }
     .badge-hold { background: rgba(59,130,246,0.15); color: var(--blue); }
@@ -183,61 +237,65 @@
     .pnl-pos { color: var(--green); font-weight: 600; }
     .pnl-neg { color: var(--red); font-weight: 600; }
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px; margin-bottom: 28px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px; margin-bottom: 20px;
     }
     .stat-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; text-align: center;
+      padding: 14px; text-align: center;
     }
-    .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--accent-light); }
-    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+    .stat-value { font-size: 1.45rem; font-weight: 700; color: var(--accent-light); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* Settings */
     .settings-group {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; margin-bottom: 20px;
+      padding: 18px; margin-bottom: 16px;
     }
-    .settings-group h3 { font-size: 1rem; margin-bottom: 16px; color: var(--accent-light); }
-    .theme-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .settings-group h3 { font-size: 0.95rem; margin-bottom: 14px; color: var(--accent-light); }
+    .theme-options { display: flex; gap: 10px; flex-wrap: wrap; }
     .theme-btn {
-      width: 70px; height: 70px; border-radius: 14px; border: 2px solid var(--border);
+      width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--border);
       cursor: pointer; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 6px; font-size: 0.7rem; color: var(--text-muted);
+      justify-content: center; gap: 5px; font-size: 0.65rem; color: var(--text-muted);
       transition: all 0.2s; background: var(--bg); font-family: inherit;
     }
     .theme-btn:hover, .theme-btn.active {
       border-color: var(--accent); color: var(--accent-light); transform: scale(1.05);
     }
-    .theme-swatch { width: 28px; height: 28px; border-radius: 8px; }
+    .theme-swatch { width: 24px; height: 24px; border-radius: 7px; }
     .swatch-gold { background: linear-gradient(135deg, #d4a017, #0b0f14); }
     .swatch-midnight { background: linear-gradient(135deg, #a78bfa, #0a0a12); }
     .swatch-ocean { background: linear-gradient(135deg, #22d3ee, #0a1219); }
     .swatch-light { background: linear-gradient(135deg, #d97706, #f8fafc); }
     .setting-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
+      padding: 11px 0; border-bottom: 1px solid var(--border);
     }
     .setting-row:last-child { border-bottom: none; }
-    .setting-label { font-size: 0.9rem; }
-    .setting-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .setting-label { font-size: 0.88rem; }
+    .setting-desc { font-size: 0.76rem; color: var(--text-muted); }
     .toggle {
-      width: 44px; height: 24px; background: var(--border); border-radius: 12px;
-      position: relative; cursor: pointer; transition: background 0.2s;
+      width: 42px; height: 23px; background: var(--border); border-radius: 12px;
+      position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
     }
     .toggle.on { background: var(--accent); }
     .toggle::after {
-      content: ''; position: absolute; width: 18px; height: 18px; background: white;
+      content: ''; position: absolute; width: 17px; height: 17px; background: white;
       border-radius: 50%; top: 3px; left: 3px; transition: transform 0.2s;
     }
-    .toggle.on::after { transform: translateX(20px); }
+    .toggle.on::after { transform: translateX(19px); }
+
     footer {
-      text-align: center; padding: 24px 0 10px; color: var(--text-muted);
-      font-size: 0.78rem; border-top: 1px solid var(--border); margin-top: 20px;
+      text-align: center; padding: 20px 0 8px; color: var(--text-muted);
+      font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 16px;
     }
-    @media (max-width: 640px) {
-      .price-value { font-size: 1.9rem; }
-      .nav-links { width: 100%; justify-content: center; }
-      .card-time { font-size: 1.15rem; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--accent); color: #0b0f14; padding: 10px 20px; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 200;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body data-theme="gold-dark">
@@ -261,6 +319,31 @@
   <div class="container">
     <!-- DASHBOARD -->
     <div id="page-dashboard" class="page active">
+
+      <!-- Quick Summary -->
+      <div class="quick-summary">
+        <div class="summary-card">
+          <div class="summary-label">Bias วันนี้</div>
+          <div class="summary-value side">Sideways / Bearish</div>
+          <div class="summary-sub">Bearish 42% • Sideways 40% • Bullish 18%</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">คำแนะนำหลัก</div>
+          <div class="summary-value notrade">NO TRADE</div>
+          <div class="summary-sub">รอ Core PCE วันที่ 23 ธ.ค.</div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown-bar">
+        <div>
+          <div class="countdown-label">แจ้งเตือนถัดไป</div>
+          <div class="countdown-name" id="next-alert-name">Daily Market Brief (เช้า)</div>
+        </div>
+        <div class="countdown-time" id="countdown-display">--:--:--</div>
+      </div>
+
+      <!-- Price -->
       <div class="price-hero">
         <div class="price-main">
           <div class="price-label">XAU/USD • Spot Gold</div>
@@ -272,9 +355,13 @@
           <div>Low <strong>$3,628</strong></div>
           <div>อัปเดต <strong id="price-updated">20 ธ.ค. 17:20</strong></div>
         </div>
-        <button class="refresh-btn" onclick="refreshPrice()">↻ รีเฟรช</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="refreshPrice()">↻ รีเฟรช</button>
+          <button class="action-btn" onclick="copyLink()">🔗 คัดลอกลิงก์</button>
+        </div>
       </div>
 
+      <!-- Alerts -->
       <div class="section-title"><span>①</span> ตารางแจ้งเตือน</div>
       <div class="grid">
         <div class="card">
@@ -304,7 +391,34 @@
         </div>
       </div>
 
-      <div class="section-title"><span>②</span> รายงานล่าสุด</div>
+      <!-- Economic Calendar -->
+      <div class="section-title"><span>②</span> ปฏิทินเศรษฐกิจสัปดาห์นี้</div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="cal-item">
+          <div class="cal-date">23 ธ.ค.<br>20:30 น.</div>
+          <div class="cal-body">
+            <div class="cal-name">Core PCE + GDP</div>
+            <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • ข้อมูลเงินเฟ้อหลักที่ FED ให้ความสำคัญ</div>
+          </div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-date">30 ธ.ค.<br>~02:00 น.</div>
+          <div class="cal-body">
+            <div class="cal-name">FOMC Minutes</div>
+            <div class="cal-meta"><span class="impact-high">ผลกระทบสูง</span> • บันทึกการประชุม FED ครั้งล่าสุด</div>
+          </div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-date">สัปดาห์หน้า</div>
+          <div class="cal-body">
+            <div class="cal-name">ตลาดเบาช่วงคริสต์มาส – ปีใหม่</div>
+            <div class="cal-meta"><span class="impact-med">ผลกระทบกลาง</span> • Volume ต่ำ ความผันผวนอาจสูง</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Report -->
+      <div class="section-title"><span>③</span> รายงานล่าสุด</div>
       <div class="report-card">
         <div class="report-header">
           <h2>Daily Gold Market Brief</h2>
@@ -396,8 +510,8 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:-12px;">
-        * ข้อมูลประวัติเป็นตัวอย่างเพื่อแสดงโครงสร้าง ระบบจริงจะสะสมจากรายงานที่ส่งอัตโนมัติในอนาคต
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:-10px;">
+        * ข้อมูลประวัติเป็นตัวอย่างเพื่อแสดงโครงสร้าง
       </p>
     </div>
 
@@ -445,22 +559,24 @@
       <div class="section-title"><span>③</span> เกี่ยวกับระบบ</div>
       <div class="settings-group">
         <div class="setting-row">
-          <div><div class="setting-label">เวอร์ชัน Dashboard</div><div class="setting-desc">1.1.0 • อัปเดต 20 ธ.ค. 2026</div></div>
+          <div><div class="setting-label">เวอร์ชัน Dashboard</div><div class="setting-desc">1.2.0 • อัปเดต 20 ธ.ค. 2026</div></div>
         </div>
         <div class="setting-row">
-          <div><div class="setting-label">Automation ที่ทำงาน</div><div class="setting-desc">5 รายการ (2 รายวัน + 2 ครั้งเดียว + 1 รายสัปดาห์)</div></div>
+          <div><div class="setting-label">Automation ที่ทำงาน</div><div class="setting-desc">5 รายการ</div></div>
         </div>
         <div class="setting-row">
-          <div><div class="setting-label">ช่องทางแจ้งเตือน</div><div class="setting-desc">แอป Grok + อีเมล (Telegram ยังไม่รองรับโดยตรง)</div></div>
+          <div><div class="setting-label">ลิงก์เว็บ</div><div class="setting-desc">saotrongkk-cloud.github.io/trading-gold-dashboard</div></div>
         </div>
       </div>
     </div>
 
     <footer>
       Trading Gold System • สร้างด้วย Grok<br>
-      รายงานส่งอัตโนมัติตามตาราง • ข้อมูลประวัติเป็นตัวอย่างโครงสร้าง
+      รายงานส่งอัตโนมัติตามตาราง
     </footer>
   </div>
+
+  <div class="toast" id="toast">คัดลอกลิงก์แล้ว</div>
 
   <script>
     function showPage(pageId) {
@@ -471,6 +587,7 @@
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function setTheme(theme) {
       document.body.setAttribute('data-theme', theme);
       localStorage.setItem('tg-theme', theme);
@@ -480,8 +597,9 @@
     }
     const saved = localStorage.getItem('tg-theme');
     if (saved) setTheme(saved);
+
     function refreshPrice() {
-      const btn = document.querySelector('.refresh-btn');
+      const btn = event.target;
       btn.textContent = 'กำลังโหลด...';
       setTimeout(() => {
         document.getElementById('live-price').textContent = '$3,657.50';
@@ -491,8 +609,59 @@
           day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
         });
         btn.textContent = '↻ รีเฟรช';
-      }, 800);
+      }, 700);
     }
+
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+      });
+    }
+
+    // Countdown to next alert
+    function updateCountdown() {
+      const now = new Date();
+      // Next morning 08:00 ICT (UTC+7)
+      let next = new Date(now);
+      next.setHours(8, 0, 0, 0);
+      // If past 08:00 today, go to next weekday 08:00
+      if (now >= next) {
+        next.setDate(next.getDate() + 1);
+      }
+      // Skip Saturday (6) and Sunday (0)
+      while (next.getDay() === 0 || next.getDay() === 6) {
+        next.setDate(next.getDate() + 1);
+      }
+      // Also check evening 21:00 if closer
+      let evening = new Date(now);
+      evening.setHours(21, 0, 0, 0);
+      if (now < evening && evening.getDay() !== 0 && evening.getDay() !== 6) {
+        if (evening < next) {
+          next = evening;
+          document.getElementById('next-alert-name').textContent = 'Evening Summary (เย็น)';
+        } else {
+          document.getElementById('next-alert-name').textContent = 'Daily Market Brief (เช้า)';
+        }
+      } else {
+        document.getElementById('next-alert-name').textContent = 'Daily Market Brief (เช้า)';
+      }
+
+      const diff = next - now;
+      if (diff <= 0) {
+        document.getElementById('countdown-display').textContent = 'เร็วๆ นี้';
+        return;
+      }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('countdown-display').textContent =
+        String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>

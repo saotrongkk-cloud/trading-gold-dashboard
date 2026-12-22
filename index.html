@@ -1211,5 +1211,173 @@
     });
     document.addEventListener('dragstart', e => e.preventDefault());
   </script>
+ // ===== Real-time AI Brief Sync =====
+const BRIEF_URL = './data/latest-brief.json';
+let autoSyncTimer = null;
+
+function applyBriefData(data) {
+  if (!data) return;
+
+  // 1. ราคาปัจจุบันและเวลาอัปเดต
+  if (data.price) {
+    const priceEl = document.getElementById('live-price');
+    const changeEl = document.getElementById('live-change');
+    const updatedEl = document.getElementById('price-updated');
+    const stats = document.querySelectorAll('.price-stats .price-stat-val');
+
+    if (priceEl && data.price.last != null) {
+      priceEl.textContent = '$' + Number(data.price.last).toLocaleString('en-US', {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+    }
+    if (changeEl && data.price.change_pct != null) {
+      const pct = Number(data.price.change_pct);
+      const isUp = pct >= 0;
+      const statusTxt = data.price.market_open ? 'ตลาดเปิด' : 'ตลาดปิด';
+      changeEl.className = 'price-change ' + (isUp ? 'up' : 'down');
+      changeEl.textContent = `${isUp ? '▲ +' : '▼ '}${pct.toFixed(2)}% • ${statusTxt}`;
+    }
+    if (stats.length >= 2) {
+      if (data.price.high != null) stats[0].textContent = '$' + Number(data.price.high).toLocaleString('en-US');
+      if (data.price.low != null) stats[1].textContent = '$' + Number(data.price.low).toLocaleString('en-US');
+    }
+    if (updatedEl && data.updated_at) {
+      const d = new Date(data.updated_at);
+      updatedEl.textContent = isNaN(d) ? data.updated_at : d.toLocaleString('th-TH', {
+        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+      });
+    }
+  }
+
+  // 2. แนวรับ - แนวต้าน (R2, R1, ราคาปัจจุบัน, S1, S2, S3)
+  if (data.levels) {
+    const vals = document.querySelectorAll('.levels-grid .level-val');
+    if (vals.length === 6) {
+      vals[0].textContent = Number(data.levels.r2).toLocaleString('en-US');
+      vals[1].textContent = Number(data.levels.r1).toLocaleString('en-US');
+      vals[2].textContent = Number(data.price?.last ?? 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+      vals[3].textContent = Number(data.levels.s1).toLocaleString('en-US');
+      vals[4].textContent = Number(data.levels.s2).toLocaleString('en-US');
+      vals[5].textContent = Number(data.levels.s3).toLocaleString('en-US');
+    }
+  }
+
+  // 3. สรุป Bias, คำแนะนำ และแถบความน่าจะเป็น
+  if (data.consensus) {
+    const c = data.consensus;
+    const summaryVals = document.querySelectorAll('.quick-summary .summary-value');
+    if (summaryVals.length >= 2) {
+      summaryVals[0].textContent = c.bias_label || 'Sideways';
+      summaryVals[1].textContent = c.decision || 'NO TRADE';
+    }
+    const subEl = document.querySelector('.decision-text-block .summary-sub');
+    if (subEl && c.decision_reason) subEl.textContent = c.decision_reason;
+
+    const badgeEl = document.querySelector('.decision-badge');
+    const boxTxt = document.querySelector('.decision-box-text');
+    if (badgeEl && c.decision) badgeEl.textContent = c.decision;
+    if (boxTxt && c.decision_reason) boxTxt.textContent = c.decision_reason;
+
+    // อัปเดต Mini bars
+    const p = c.probs || { bullish: 0, bearish: 0, sideways: 0 };
+    const fills = document.querySelectorAll('.mini-prob-fill');
+    const pctTexts = document.querySelectorAll('.mini-prob-val');
+    const arr = [p.bullish, p.bearish, p.sideways];
+    arr.forEach((v, i) => {
+      if (fills[i]) fills[i].style.width = v + '%';
+      if (pctTexts[i]) pctTexts[i].textContent = v + '%';
+    });
+
+    // อัปเดต SVG Donut Chart (เส้นรอบวง r=46 ≈ 289)
+    const C = 289;
+    const circles = document.querySelectorAll('.prob-rings svg circle');
+    if (circles.length >= 4) {
+      const lenBear = (p.bearish / 100) * C;
+      const lenSide = (p.sideways / 100) * C;
+      const lenBull = (p.bullish / 100) * C;
+
+      circles[1].setAttribute('stroke-dasharray', `${lenBear} ${C}`);
+      circles[2].setAttribute('stroke-dasharray', `${lenSide} ${C}`);
+      circles[2].setAttribute('stroke-dashoffset', `${-lenBear}`);
+      circles[3].setAttribute('stroke-dasharray', `${lenBull} ${C}`);
+      circles[3].setAttribute('stroke-dashoffset', `${-(lenBear + lenSide)}`);
+    }
+
+    // ข้อความกลางวงแหวน
+    const centerVal = document.querySelector('.prob-center-val');
+    const centerLbl = document.querySelector('.prob-center-lbl');
+    if (centerVal && centerLbl) {
+      const maxItem = [
+        { label: 'Bearish', val: p.bearish, color: 'var(--red)' },
+        { label: 'Sideways', val: p.sideways, color: 'var(--blue)' },
+        { label: 'Bullish', val: p.bullish, color: 'var(--green)' }
+      ].sort((a, b) => b.val - a.val)[0];
+      centerVal.textContent = maxItem.val + '%';
+      centerVal.style.color = maxItem.color;
+      centerLbl.textContent = maxItem.label;
+    }
+
+    // legend ในรายงาน
+    const legFills = document.querySelectorAll('.prob-legend-fill');
+    const legPcts = document.querySelectorAll('.prob-legend-pct');
+    const legOrder = [p.bearish, p.sideways, p.bullish];
+    legOrder.forEach((v, i) => {
+      if (legFills[i]) legFills[i].style.width = v + '%';
+      if (legPcts[i]) legPcts[i].textContent = v + '%';
+    });
+  }
+
+  // 4. อัปเดตเนื้อหารายงาน (ข่าว / Technical / เทียบ Grok vs Gemini)
+  if (data.brief) {
+    const sections = document.querySelectorAll('#report-body .report-content');
+    if (sections.length >= 3) {
+      sections[0].innerHTML = `XAU/USD ≈ <strong>$${Number(data.price?.last ?? 0).toLocaleString('en-US')}</strong>`;
+      const newsHtml = (data.brief.news_bullets || []).map(x => `- ${x}`).join('<br>');
+      const aiCompare = data.models
+        ? `<br><br><strong>เทียบมุมมอง AI:</strong><br>• Grok (${data.models.grok?.bias}, ${data.models.grok?.confidence}%): ${data.models.grok?.key_point}<br>• Gemini (${data.models.gemini?.bias}, ${data.models.gemini?.confidence}%): ${data.models.gemini?.key_point}`
+        : '';
+      sections[1].innerHTML = newsHtml + aiCompare;
+      sections[2].textContent = data.brief.technical || '';
+    }
+    if (sections.length >= 4 && data.brief.next_event) {
+      sections[3].innerHTML = data.brief.next_event;
+    }
+  }
+}
+
+async function syncFromAI(showToast = false) {
+  try {
+    const res = await fetch(`${BRIEF_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    applyBriefData(data);
+    if (showToast) {
+      const t = document.getElementById('toast');
+      if (t) {
+        t.textContent = 'อัปเดตข้อมูลล่าสุดแล้ว';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+      }
+    }
+  } catch (err) {
+    console.warn('syncFromAI failed:', err);
+  }
+}
+
+// แทนที่ฟังก์ชัน refreshPrice() เดิม
+async function refreshPrice() {
+  const btn = document.querySelector('.price-top .action-btn');
+  if (btn) btn.textContent = 'กำลังโหลด...';
+  await syncFromAI(true);
+  if (btn) btn.textContent = '↻ รีเฟรช';
+}
+
+// โหลดทันทีเมื่อเปิดหน้า และรีเฟรชอัตโนมัติทุก 60 วินาที
+document.addEventListener('DOMContentLoaded', () => {
+  syncFromAI(false);
+  if (autoSyncTimer) clearInterval(autoSyncTimer);
+  autoSyncTimer = setInterval(() => syncFromAI(false), 60000);
+}); 
 </body>
 </html>
+
